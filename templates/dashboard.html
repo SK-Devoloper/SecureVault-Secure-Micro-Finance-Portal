@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SecureVault{% endblock %}
+
+{% block header %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Welcome, {{ username }}</h1>
+    <p>Your secure micro-finance management workspace.</p>
+</div>
+
+<div class="card-grid">
+
+    <div class="card">
+        <h3>Account Status</h3>
+        <div class="stat-value" style="color:#159b72;">Active</div>
+        <p>Your authenticated session is active.</p>
+    </div>
+
+    <div class="card">
+        <h3>Account Role</h3>
+        <div class="stat-value">{{ role|replace('_', ' ')|title }}</div>
+        <p>Your assigned system permissions.</p>
+    </div>
+
+    <div class="card">
+        <h3>Security</h3>
+        <div class="stat-value">MFA</div>
+        <p>Multi-factor authentication is required for login.</p>
+    </div>
+
+</div>
+
+<div class="page-heading">
+    <h1>Available Services</h1>
+    <p>Access the services assigned to your account.</p>
+</div>
+
+<div class="card-grid">
+
+    {% for page in pages %}
+    <div class="card">
+        <h3>{{ page }}</h3>
+        <p>Access your authorized {{ page|lower }} workspace.</p>
+        <a href="{{ role_url }}" class="primary-btn">Open Service</a>
+    </div>
+    {% endfor %}
+
+    {% if role in ['admin', 'auditor'] %}
+    <div class="card">
+        <h3>Audit Records</h3>
+        <p>Review recorded system and authentication events.</p>
+        <a href="{{ url_for('audit_logs_page') }}" class="primary-btn">View Records</a>
+    </div>
+
+    <div class="card">
+        <h3>Network Monitor</h3>
+        <p>Review local network connection monitoring results.</p>
+        <a href="{{ url_for('network_monitor_page') }}" class="primary-btn">Monitor Network</a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

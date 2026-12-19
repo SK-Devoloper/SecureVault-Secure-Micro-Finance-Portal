@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SecureVault{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            Secure<span>Vault</span>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a class="nav-link" href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        {% set current_role = get_user_role(session.get('username')) if session.get('username') else '' %}
+
+        {% if current_role == 'admin' %}
+            <a class="nav-link" href="{{ url_for('admin_page') }}">
+                Admin Panel
+            </a>
+        {% elif current_role == 'loan_officer' %}
+            <a class="nav-link" href="{{ url_for('loan_officer_page') }}">
+                Loan Officer Panel
+            </a>
+        {% elif current_role == 'auditor' %}
+            <a class="nav-link" href="{{ url_for('auditor_page') }}">
+                Auditor Panel
+            </a>
+        {% elif current_role == 'customer' %}
+            <a class="nav-link" href="{{ url_for('customer_page') }}">
+                Customer Panel
+            </a>
+        {% endif %}
+
+        {% if current_role in ['admin', 'auditor'] %}
+
+            <div class="nav-label">SECURITY</div>
+
+            <a class="nav-link" href="{{ url_for('audit_logs_page') }}">
+                Audit Records
+            </a>
+
+            <a class="nav-link" href="{{ url_for('network_monitor_page') }}">
+                Network Monitor
+            </a>
+
+        {% endif %}
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+            <button
+                class="nav-link"
+                type="submit"
+                style="width:100%;text-align:left;border:0;background:transparent;cursor:pointer;">
+                Logout
+            </button>
+        </form>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <h2>
+                {% block header %}SecureVault Dashboard{% endblock %}
+            </h2>
+
+            <div class="user-info">
+                Secure Micro-Finance Portal
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            {% block content %}{% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

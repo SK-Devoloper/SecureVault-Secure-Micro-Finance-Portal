@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Private security files
+securevault.key
+securevault.db
+
+# Temporary files
+*.log
+.DS_Store
+
+# IDE
+.vscode/

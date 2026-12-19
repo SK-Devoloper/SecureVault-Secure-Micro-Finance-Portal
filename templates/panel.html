@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | SecureVault{% endblock %}
+
+{% block header %}{{ panel_name }}{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>{{ heading }}</h1>
+    <p>{{ description }}</p>
+</div>
+
+<div class="card">
+    <h3>{{ panel_name }} Workspace</h3>
+    <p>Your role-based access has been verified.</p>
+
+    {% if panel_name in ['Admin', 'Auditor'] %}
+        <a class="primary-btn"
+           href="{{ url_for('audit_logs_page') }}">
+            View Audit Records
+        </a>
+
+        <a class="secondary-btn"
+           href="{{ url_for('network_monitor_page') }}">
+            Network Monitor
+        </a>
+    {% endif %}
+
+    <a class="primary-btn"
+       href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}
