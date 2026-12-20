@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | SecureVault{% endblock %}
+{% block header %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>{{ title }}</h1><p>{% if mode == 'customer' %}Only your own applications are listed.{% elif mode == 'auditor' %}Read-only decision records; sensitive customer fields are not decrypted for auditors.{% else %}Review applications and record an auditable decision.{% endif %}</p></div>
+{% if mode == 'customer' %}<p><a class="primary-btn" href="{{ url_for('customer_new_loan_page') }}">New Application</a></p>{% endif %}
+{% if mode != 'customer' %}<form method="GET" class="filter-form"><label for="status">Status</label><select id="status" name="status"><option value="">All</option>{% for value in ['pending','approved','rejected'] %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ value|title }}</option>{% endfor %}</select><button class="secondary-btn" type="submit">Filter</button></form>{% endif %}
+<div class="card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Amount (PKR)</th><th>Purpose</th><th>Status</th><th>Submitted</th><th>Integrity</th><th></th></tr></thead><tbody>
+{% for loan in loans %}<tr><td>{{ loan.id }}</td><td>{{ loan.customer_name or loan.customer_username }}</td><td>{{ '{:,}'.format(loan.amount_pkr) }}</td><td>{{ loan.purpose }}</td><td><span class="badge badge-{{ loan.status }}">{{ loan.status|title }}</span></td><td>{{ loan.submitted_at }}</td><td>{{ 'Valid' if loan.integrity_valid else 'CHECK FAILED' }}<br><small>Signature: {{ loan.signature_status|replace('_',' ')|title }}</small></td><td>{% if mode == 'customer' %}<a href="{{ url_for('customer_loan_detail_page', loan_id=loan.id) }}">View</a>{% elif mode == 'auditor' %}<a href="{{ url_for('auditor_application_detail_page', loan_id=loan.id) }}">View</a>{% else %}<a href="{{ url_for('loan_officer_application_detail_page', loan_id=loan.id) }}">Review</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="8">No loan applications found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

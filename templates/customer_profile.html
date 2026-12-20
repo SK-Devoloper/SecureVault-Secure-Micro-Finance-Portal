@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My Customer Record | SecureVault{% endblock %}
+{% block header %}My Customer Record{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>My Customer Record</h1><p>Phone, national ID, income, address, and repayment history are encrypted with AES-256-GCM before storage.</p></div>
+<div class="card"><form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">
+<div class="form-group"><label for="full_name">Full name</label><input id="full_name" name="full_name" value="{{ profile.get('full_name','') }}" required></div>
+<div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ profile.get('email','') }}" required></div>
+<div class="form-group"><label for="phone">Phone</label><input id="phone" name="phone" value="{{ profile.get('phone','') }}"></div>
+<div class="form-group"><label for="national_id">National ID</label><input id="national_id" name="national_id" value="{{ profile.get('national_id','') }}" required></div>
+<div class="form-group"><label for="monthly_income_pkr">Monthly income (PKR)</label><input id="monthly_income_pkr" name="monthly_income_pkr" type="number" min="0" value="{{ profile.get('monthly_income_pkr','') }}" required></div>
+<div class="form-group"><label for="address">Address</label><input id="address" name="address" value="{{ profile.get('address','') }}"></div>
+</div>
+<div class="form-group"><label for="repayment_history">Repayment history summary</label><textarea id="repayment_history" name="repayment_history" rows="3">{{ profile.get('repayment_history','') }}</textarea></div>
+<button class="primary-btn" type="submit">Save Encrypted Record</button>
+</form></div>
+{% endblock %}

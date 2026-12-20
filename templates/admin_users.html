@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}User Management | SecureVault{% endblock %}
+{% block header %}User Management{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>User Management</h1><p>Password hashes and MFA secrets are never displayed.</p></div>
+<p><a class="primary-btn" href="{{ url_for('admin_new_user_page') }}">Create User</a></p>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Failed Attempts</th><th>Locked Until</th><th>Actions</th></tr></thead><tbody>
+{% for user in users %}<tr><td>{{ user.username }}</td><td>{{ user.role|replace('_',' ')|title }}</td><td>{{ 'Active' if user.is_active else 'Disabled' }}</td><td>{{ user.failed_attempts }}</td><td>{{ user.locked_until or '—' }}</td><td class="actions">
+<form method="POST" action="{{ url_for('admin_user_action', username=user.username, action='toggle-active') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary-btn" type="submit">{{ 'Disable' if user.is_active else 'Enable' }}</button></form>
+<form method="POST" action="{{ url_for('admin_user_action', username=user.username, action='unlock') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary-btn" type="submit">Unlock</button></form>
+<form method="POST" action="{{ url_for('admin_user_action', username=user.username, action='reset-mfa') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary-btn" type="submit">Reset MFA</button></form>
+<form method="POST" action="{{ url_for('admin_user_action', username=user.username, action='reset-password') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="new_password" type="password" minlength="12" placeholder="New password" required><button class="secondary-btn" type="submit">Reset Password</button></form>
+</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

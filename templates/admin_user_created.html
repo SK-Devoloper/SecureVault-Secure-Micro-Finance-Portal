@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}MFA Setup | SecureVault{% endblock %}
+{% block header %}MFA Setup{% endblock %}
+{% block content %}<div class="page-heading"><h1>MFA Setup for {{ username }}</h1><p>Role: {{ role|replace('_',' ')|title }}</p></div><div class="card"><p><strong>Authenticator setup key (shown once):</strong></p><p class="secret-once">{{ mfa_secret }}</p><p>Give this only to the account owner through a trusted channel. Do not screenshot it for the submission or commit it to GitHub. Only an encrypted form is stored in the database.</p><a class="primary-btn" href="{{ url_for('admin_users_page') }}">Back to Users</a></div>{% endblock %}

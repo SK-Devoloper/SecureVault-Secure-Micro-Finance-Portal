@@ -1,52 +1,12 @@
 {% extends "base.html" %}
-
 {% block title %}Audit Records | SecureVault{% endblock %}
-
 {% block header %}Security Audit Records{% endblock %}
-
 {% block content %}
-
-<div class="page-heading">
-    <h1>Audit Records</h1>
-    <p>Review recorded security and application events.</p>
-</div>
-
-<div class="card">
-
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Username</th>
-                    <th>Event</th>
-                    <th>Details</th>
-                    <th>Timestamp</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for log in logs %}
-                <tr>
-                    <td>{{ log["id"] }}</td>
-                    <td>{{ log["username"] }}</td>
-                    <td>{{ log["event"] }}</td>
-                    <td>{{ log["details"] }}</td>
-                    <td>{{ log["timestamp"] }}</td>
-                </tr>
-                {% else %}
-                <tr>
-                    <td colspan="5">No audit records found.</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-
-</div>
-
-<a class="primary-btn" href="{{ url_for('dashboard') }}">
-    Back to Dashboard
-</a>
-
+<div class="page-heading"><h1>Audit Records</h1><p>Tamper-evident hash-chained security and access events.</p></div>
+<div class="card"><p><strong>Chain verification:</strong> {{ 'Valid' if chain.valid else 'FAILED at record ' ~ chain.failed_id }} · {{ chain.verified }} chained · {{ chain.legacy }} legacy · {{ total }} matching records</p>
+<form method="GET" class="filter-form"><label for="username">Username</label><input id="username" name="username" value="{{ username_filter }}"><label for="event">Event</label><select id="event" name="event"><option value="">All events</option>{% for item in events %}<option value="{{ item }}" {% if event_filter == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select><button class="secondary-btn" type="submit">Filter</button></form></div>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Username</th><th>Event</th><th>Details</th><th>IP</th><th>Timestamp (UTC)</th><th>Hash</th></tr></thead><tbody>
+{% for log in logs %}<tr><td>{{ log.id }}</td><td>{{ log.username }}</td><td>{{ log.event }}</td><td>{{ log.details }}</td><td>{{ log.ip_address or '—' }}</td><td>{{ log.timestamp }}</td><td title="{{ log.entry_hash or '' }}">{{ (log.entry_hash or 'legacy')[:12] }}</td></tr>{% else %}<tr><td colspan="7">No audit records found.</td></tr>{% endfor %}
+</tbody></table></div>
+<p>{% if page > 1 %}<a href="{{ url_for('audit_logs_page', page=page-1, username=username_filter, event=event_filter) }}">Previous</a>{% endif %} Page {{ page }} {% if page * per_page < total %}<a href="{{ url_for('audit_logs_page', page=page+1, username=username_filter, event=event_filter) }}">Next</a>{% endif %}</p></div>
 {% endblock %}

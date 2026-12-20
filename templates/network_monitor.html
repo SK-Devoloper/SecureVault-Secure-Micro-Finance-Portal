@@ -1,70 +1,13 @@
 {% extends "base.html" %}
-
 {% block title %}Network Monitor | SecureVault{% endblock %}
-
 {% block header %}Network Security Monitor{% endblock %}
-
 {% block content %}
-
-<div class="page-heading">
-    <h1>Network Security Monitor</h1>
-    <p>Local network connection monitoring report.</p>
-</div>
-
+<div class="page-heading"><h1>Network and Endpoint Monitor</h1><p>Local connection snapshot, listening-service review, and ARP-spoofing indicator. This is not a full IDS.</p></div>
 <div class="card-grid">
-
-    <div class="card">
-        <h3>Total Connections</h3>
-        <div class="stat-value">{{ total }}</div>
-        <p>Connections observed during this scan.</p>
-    </div>
-
-    <div class="card">
-        <h3>Monitoring Status</h3>
-
-        <div class="stat-value">
-            {% if alert %}
-                <span class="status-danger">Alert</span>
-            {% else %}
-                <span class="status-success">Normal</span>
-            {% endif %}
-        </div>
-
-        <p>Simple threshold-based lab indicator.</p>
-    </div>
-
+<div class="card"><h3>Total Connections</h3><div class="stat-value">{{ total }}</div><p>Threshold: {{ result.threshold }}</p></div>
+<div class="card"><h3>Status</h3><div class="stat-value">{% if alert %}<span class="status-danger">Alert</span>{% else %}<span class="status-success">Normal</span>{% endif %}</div><p>{{ result.alert_reasons|join('; ') if result.alert_reasons else 'No threshold exceeded.' }}</p></div>
+<div class="card"><h3>Listening Ports</h3><div class="stat-value">{{ result.listening_ports|length }}</div><p>{{ result.listening_ports|join(', ') }}</p></div>
+<div class="card"><h3>ARP Check</h3><div class="stat-value">{{ result.arp.status|replace('_',' ')|title }}</div><p>{{ result.arp.message }}</p></div>
 </div>
-
-<div class="card">
-    <h3>Connection Status Summary</h3>
-
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Connection State</th>
-                    <th>Count</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for status, count in statuses.items() %}
-                <tr>
-                    <td>{{ status }}</td>
-                    <td>{{ count }}</td>
-                </tr>
-                {% else %}
-                <tr>
-                    <td colspan="2">No connection data available.</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<a class="primary-btn" href="{{ url_for('dashboard') }}">
-    Back to Dashboard
-</a>
-
+<div class="card"><h3>Connection State Summary</h3><div class="table-wrap"><table><thead><tr><th>State</th><th>Count</th></tr></thead><tbody>{% for status,count in statuses.items() %}<tr><td>{{ status }}</td><td>{{ count }}</td></tr>{% else %}<tr><td colspan="2">No connection data.</td></tr>{% endfor %}</tbody></table></div><p>Scan time (UTC): {{ result.timestamp }}</p></div>
 {% endblock %}

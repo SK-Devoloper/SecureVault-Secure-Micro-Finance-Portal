@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Loan Application {{ loan.id }} | SecureVault{% endblock %}
+{% block header %}Loan Application {{ loan.id }}{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Loan Application #{{ loan.id }}</h1><p><span class="badge badge-{{ loan.status }}">{{ loan.status|title }}</span> · Integrity: {{ 'Valid' if loan.integrity_valid else 'CHECK FAILED' }} · HMAC: {{ 'Valid' if loan.hmac_valid else 'CHECK FAILED' }} · Ed25519 signature: {{ loan.signature_status|replace('_',' ')|title }}</p></div>
+<div class="card-grid">
+<div class="card"><h3>Customer</h3><p>{{ loan.customer_name or loan.customer_username }} ({{ loan.customer_username }})</p></div>
+<div class="card"><h3>Amount</h3><div class="stat-value">PKR {{ '{:,}'.format(loan.amount_pkr) }}</div><p>{{ loan.term_months }} months</p></div>
+<div class="card"><h3>Purpose</h3><p>{{ loan.purpose }}</p></div>
+</div>
+{% if profile %}<div class="card"><h3>Decrypted Customer Record</h3><p><strong>Email:</strong> {{ profile.email }}</p><p><strong>Phone:</strong> {{ profile.get('phone','') }}</p><p><strong>National ID:</strong> {{ profile.get('national_id','') }}</p><p><strong>Monthly income:</strong> PKR {{ profile.get('monthly_income_pkr','') }}</p><p><strong>Address:</strong> {{ profile.get('address','') }}</p><p><strong>Repayment history:</strong> {{ profile.get('repayment_history','') }}</p></div>{% endif %}
+<div class="card"><h3>Decision</h3>{% if loan.status == 'pending' %}<p>Awaiting loan-officer review.</p>{% else %}<p>{{ loan.status|title }} by {{ loan.reviewer_username or 'unknown' }} at {{ loan.reviewed_at }}.</p><p><strong>Reason:</strong> {{ loan.decision_reason }}</p>{% endif %}
+{% if mode == 'loan_officer' and loan.status == 'pending' %}<form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-group"><label for="decision_reason">Decision reason</label><textarea id="decision_reason" name="decision_reason" rows="3" required></textarea></div><button class="primary-btn" name="decision" value="approved" type="submit">Approve</button> <button class="danger-btn" name="decision" value="rejected" type="submit">Reject</button></form>{% endif %}</div>
+{% endblock %}

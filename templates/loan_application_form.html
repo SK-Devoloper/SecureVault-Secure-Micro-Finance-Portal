@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}New Loan Application | SecureVault{% endblock %}
+{% block header %}New Loan Application{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Apply for a Loan</h1><p>Your application is linked to your account and cannot be viewed by other customers.</p></div>
+<div class="card"><form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">
+<div class="form-group"><label for="amount_pkr">Amount (PKR)</label><input id="amount_pkr" name="amount_pkr" type="number" min="1000" max="5000000" required></div>
+<div class="form-group"><label for="term_months">Term (months)</label><input id="term_months" name="term_months" type="number" min="1" max="60" required></div>
+</div>
+<div class="form-group"><label for="purpose">Purpose</label><textarea id="purpose" name="purpose" rows="4" required></textarea></div>
+<button class="primary-btn" type="submit">Submit Application</button>
+</form></div>
+{% endblock %}

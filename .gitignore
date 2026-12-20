@@ -2,15 +2,27 @@
 __pycache__/
 *.py[cod]
 venv/
+.venv/
 .env
+.env.*
+!.env.example
 
 # Private security files
 securevault.key
 securevault.db
+securevault.db-journal
+securevault.db-shm
+securevault.db-wal
 
 # Temporary files
 *.log
 .DS_Store
 
 # IDE
-.vscode/
+.vscode/instance/
+arp_baseline.json
+*.pem
+*.key
+network_monitor_report.json
+phishing_awareness_report.json
+threat_assessment.json

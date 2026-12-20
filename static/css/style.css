@@ -327,3 +327,34 @@ th {
         padding: 27px;
     }
 }
+
+/* Phase 2 workflow, forms, badges, and accessibility improvements */
+.flash { padding: 13px 16px; border-radius: 9px; margin-bottom: 18px; font-size: 13px; }
+.flash-success { background: #e7f7f1; color: #0c6b4f; border: 1px solid #bfe8d8; }
+.flash-error { background: #fff0f0; color: #9f2929; border: 1px solid #f3caca; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.form-group textarea, .form-group select, .filter-form input, .filter-form select, .actions input {
+    width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: white;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus,
+.filter-form input:focus, .filter-form select:focus, a:focus-visible, button:focus-visible {
+    outline: 3px solid rgba(36, 87, 214, .28); outline-offset: 2px;
+}
+.filter-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+.filter-form input, .filter-form select { width: auto; }
+.badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+.badge-pending { background: #fff4d6; color: #7a5600; }
+.badge-approved { background: #e7f7f1; color: #0c6b4f; }
+.badge-rejected { background: #fff0f0; color: #9f2929; }
+.danger-btn { border: 0; border-radius: 8px; background: #b52f2f; color: white; padding: 12px 18px; font-weight: 600; cursor: pointer; }
+.actions { min-width: 260px; }
+.actions form { display: flex; gap: 6px; margin: 5px 0; }
+.secret-once { font-family: Consolas, monospace; font-size: 18px; letter-spacing: 1px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+    .sidebar { width: 150px; }
+    .brand { font-size: 17px; }
+    .brand span { font-size: 17px; }
+    .nav-label { display: block; font-size: 9px; }
+    .nav-link { font-size: 11px; text-align: left; }
+    .user-info { display: none; }
+}

@@ -30,21 +30,19 @@
         {% set current_role = get_user_role(session.get('username')) if session.get('username') else '' %}
 
         {% if current_role == 'admin' %}
-            <a class="nav-link" href="{{ url_for('admin_page') }}">
-                Admin Panel
-            </a>
+            <a class="nav-link" href="{{ url_for('admin_page') }}">Admin Panel</a>
+            <a class="nav-link" href="{{ url_for('admin_users_page') }}">User Management</a>
+            <a class="nav-link" href="{{ url_for('admin_system_page') }}">System Management</a>
         {% elif current_role == 'loan_officer' %}
-            <a class="nav-link" href="{{ url_for('loan_officer_page') }}">
-                Loan Officer Panel
-            </a>
+            <a class="nav-link" href="{{ url_for('loan_officer_page') }}">Loan Officer Panel</a>
+            <a class="nav-link" href="{{ url_for('loan_officer_applications_page') }}">Loan Applications</a>
         {% elif current_role == 'auditor' %}
-            <a class="nav-link" href="{{ url_for('auditor_page') }}">
-                Auditor Panel
-            </a>
+            <a class="nav-link" href="{{ url_for('auditor_page') }}">Auditor Panel</a>
+            <a class="nav-link" href="{{ url_for('auditor_applications_page') }}">Loan Decision Records</a>
         {% elif current_role == 'customer' %}
-            <a class="nav-link" href="{{ url_for('customer_page') }}">
-                Customer Panel
-            </a>
+            <a class="nav-link" href="{{ url_for('customer_page') }}">Customer Panel</a>
+            <a class="nav-link" href="{{ url_for('customer_profile_page') }}">My Customer Record</a>
+            <a class="nav-link" href="{{ url_for('customer_loans_page') }}">My Loan Applications</a>
         {% endif %}
 
         {% if current_role in ['admin', 'auditor'] %}
@@ -64,6 +62,7 @@
         <div class="nav-label">ACCOUNT</div>
 
         <form action="{{ url_for('logout') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button
                 class="nav-link"
                 type="submit"
@@ -83,13 +82,21 @@
             </h2>
 
             <div class="user-info">
-                Secure Micro-Finance Portal
+                {% if session.get('username') %}
+                    {{ session.get('username') }} · {{ current_role|replace('_', ' ')|title }}
+                {% else %}
+                    Secure Micro-Finance Portal
+                {% endif %}
             </div>
 
         </header>
 
         <section class="content">
-
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
             {% block content %}{% endblock %}
 
         </section>
